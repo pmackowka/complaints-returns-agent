@@ -1,0 +1,119 @@
+{
+  "name": "001 — test modelu i narzędzia",
+  "nodes": [
+    {
+      "id": "c184365b-f2c5-401d-a05b-d8bb4f194976",
+      "name": "Chat input",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        112
+      ],
+      "parameters": {
+        "public": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "74a802aa-9cbc-4765-9145-153baa95ed87",
+      "name": "Order agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        112
+      ],
+      "parameters": {
+        "promptType": "auto",
+        "options": {
+          "systemMessage": "Odpowiadasz po polsku, krótko. Status zamówienia sprawdzasz wyłącznie narzędziem get_order_status. Gdy narzędzie zwróci order_not_found, powiedz, że nie ma takiego zamówienia, i poproś o sprawdzenie numeru. Niczego nie zgaduj. Nie wykonujesz operacji finansowych.",
+          "returnIntermediateSteps": true,
+          "enableStreaming": false
+        }
+      }
+    },
+    {
+      "id": "34200e92-b08a-4ffb-8078-b36b731ddce6",
+      "name": "Claude Haiku",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        240,
+        336
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "anthropicApi": {
+          "name": "Anthropic complaints-returns-agent"
+        }
+      }
+    },
+    {
+      "id": "b9cf3298-ecfc-4fb1-89a9-3d583aed5d55",
+      "name": "get_order_status",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        336
+      ],
+      "parameters": {
+        "description": "Zwraca status zamówienia e-commerce po numerze w formacie ZAM-1234. Tylko odczyt. Gdy zamówienia nie ma, zwraca error=order_not_found.",
+        "language": "javaScript",
+        "jsCode": "// Dane syntetyczne: to tylko test modelu i narzędzia, prawdziwe API powstanie w etapie 2\nconst orders = { 'ZAM-1001': { status: 'dostarczone', delivered_at: '2026-12-10', amount_pln: 249 } };\nconst id = String(typeof query === 'string' ? query : query.order_id).trim().toUpperCase();\nreturn JSON.stringify(orders[id] ? { order_id: id, ...orders[id] } : { order_id: id, error: 'order_not_found' });",
+        "specifyInputSchema": true,
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{ \"order_id\": \"ZAM-1001\" }"
+      }
+    }
+  ],
+  "connections": {
+    "Chat input": {
+      "main": [
+        [
+          {
+            "node": "Order agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Haiku": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Order agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_order_status": {
+      "ai_tool": [
+        [
+          {
+            "node": "Order agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "active": false,
+  "pinData": {}
+}
