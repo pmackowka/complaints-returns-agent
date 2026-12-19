@@ -13,6 +13,7 @@ services:
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
       - N8N_EDITOR_BASE_URL=http://127.0.0.1:5680/
       - N8N_WEBHOOK_URL=http://127.0.0.1:5680/
+      - N8N_COMMUNITY_PACKAGES_ENABLED=false
     volumes:
       - n8n_data:/home/node/.n8n
 
@@ -28,6 +29,8 @@ volumes:
 # │ restart: no  (bez autostartu z Dockerem) │
 # │ ports: 127.0.0.1:5680 ──► 5678 w środku  │
 # │ N8N_*_URL             (adresy w edytorze)│
+# │ COMMUNITY_PACKAGES: false (bez obcych    │
+# │                            węzłów z npm) │
 # │ volumes: n8n_data     (workflow, klucze) │
 # └──────────────────────────────────────────┘
 #        │
