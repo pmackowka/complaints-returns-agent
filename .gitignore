@@ -8,3 +8,6 @@
 .claude/
 
 .DS_Store
+
+# Dokumentacja robocza zostaje lokalnie
+/docs/
