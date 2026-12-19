@@ -1,0 +1,39 @@
+name: complaints-returns-agent
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.6.8
+    container_name: complaints-n8n
+    restart: "no"
+    ports:
+      - "127.0.0.1:5680:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Warsaw
+      - TZ=Europe/Warsaw
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_EDITOR_BASE_URL=http://127.0.0.1:5680/
+      - N8N_WEBHOOK_URL=http://127.0.0.1:5680/
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+
+# docker compose up -d
+#        │
+#        ▼
+# ┌──────────────────────────────────────────┐
+# │ docker-compose.yml                       │
+# │ image: n8n:3.6.8      (wersja przypięta) │
+# │ restart: no  (bez autostartu z Dockerem) │
+# │ ports: 127.0.0.1:5680 ──► 5678 w środku  │
+# │ N8N_*_URL             (adresy w edytorze)│
+# │ volumes: n8n_data     (workflow, klucze) │
+# └──────────────────────────────────────────┘
+#        │
+#        ▼
+# przeglądarka: http://127.0.0.1:5680
+#        │
+#        ▼
+# kontener complaints-n8n ──► wolumen complaints-returns-agent_n8n_data
+#                              (przetrwa usunięcie kontenera)
