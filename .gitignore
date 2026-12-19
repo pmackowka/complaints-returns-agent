@@ -1,0 +1,13 @@
+/PRD.md
+/PROMPT.md
+/METODA.md
+/ANALIZA.md
+/CLAUDE.md
+/AGENTS.md
+
+.env
+.env.*
+.mcp.json
+.claude/
+
+.DS_Store
