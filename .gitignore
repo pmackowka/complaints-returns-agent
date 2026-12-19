@@ -11,3 +11,7 @@
 
 # Dokumentacja robocza zostaje lokalnie
 /docs/
+
+# Pliki handoffu dla kolejnej sesji
+HANDOFF.md
+WZORZEC-OUTPUTU.md
