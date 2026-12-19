@@ -18,10 +18,11 @@ Skutek: brak porównania dwóch implementacji oraz pomiaru czasu budowy i koszt�
 
 | Funkcja | Status | Dowód i ograniczenia |
 |---|---|---|
-| Instancja projektu w Dockerze | Niesprawdzone | Docker jest zainstalowany, instancja powstanie w etapie 0. |
-| Serwer MCP instancji | Niesprawdzone | [Dokumentacja](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/). |
+| Instancja projektu w Dockerze | Tak | n8n 3.6.8, `healthz` zwraca 200. Po `docker compose down` i `up` wolumen z kluczem szyfrującym został. |
+| Serwer MCP instancji | Tak | Claude Code połączony przez OAuth ze wszystkimi grupami narzędzi; odczyt preferencji, instancji i listy credentiali działa. Zapis niesprawdzony. [Dokumentacja](https://docs.n8n.io/connect/connect-to-n8n-mcp-server/). |
+| Rejestracja instancji (Registered Community) | Tak | Etykieta „Registered” w Plan & usage. |
 | Claude Haiku 5.5 w węźle Anthropic | Niesprawdzone | Próbne wywołanie z narzędziem w etapie 0. Model [nie przyjmuje `temperature`, `top_p` i `top_k`](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide). |
-| Light evaluations | Niesprawdzone | Wymaga [co najmniej darmowej rejestracji instancji](https://github.com/n8n-io/n8n-docs/blob/main/docs/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations.md) (Registered Community). |
+| Light evaluations | Niesprawdzone | Wymóg [darmowej rejestracji](https://github.com/n8n-io/n8n-docs/blob/main/docs/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations.md) jest spełniony, ewaluacji jeszcze nie uruchomiono. |
 | Ewaluacje z metrykami | Niesprawdzone | W Registered Community [tylko dla jednego workflow](https://github.com/n8n-io/n8n-docs/blob/main/docs/build/integrate-ai/test-and-improve-ai-workflows/use-metrics-to-measure-quality.md). |
 | OpenTelemetry | Niesprawdzone | [Preview od 2.19.0](https://github.com/n8n-io/n8n-docs/blob/main/docs/deploy/host-n8n/keep-n8n-running/trace-executions-with-opentelemetry/README.md); od 3.7.0 spany sub-node'ów są zagnieżdżone pod węzłem, np. AI Agent. |
 | Simple Vector Store | Niesprawdzone | [Dane tylko w pamięci, znikają po restarcie, a klucze są wspólne dla całej instancji](https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory.md). n8n zaleca go tylko do developmentu. |
@@ -31,4 +32,4 @@ Skutek: brak porównania dwóch implementacji oraz pomiaru czasu budowy i koszt�
 
 - Zestaw testowy uruchamiamy własnym, powtarzalnym workflow i nie opieramy pomiaru na ewaluacjach z metrykami.
 - Bazę wektorową wybieramy w etapie 2; wspólne klucze Simple Vector Store to ryzyko dla izolacji gałęzi.
-- Instancję przypinamy do wersji co najmniej 3.7.0.
+- Instancja jest przypięta do 3.6.8, ostatniego stabilnego wydania. Zagnieżdżone spany sub-node'ów (od 3.7.0) nie są w niej dostępne.
