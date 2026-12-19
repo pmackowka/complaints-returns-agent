@@ -35,7 +35,7 @@ sequenceDiagram
         T-->>A: order_id, error = order_not_found
     end
 
-    A->>M: pytanie + prośba modelu + wynik narzędzia
+    A->>M: wszystko z kroku 3<br/>+ prośba modelu + wynik narzędzia
     M-->>A: odpowiedź po polsku
     A-->>U: odpowiedź
 ```
