@@ -63,14 +63,14 @@ sequenceDiagram
         A->>O: zgłoszenie z kontekstem
     end
     A->>RG: sprawdź termin i próg 100 zł
-    alt do 100 zł włącznie, w terminie, komplet danych
+    alt do 100 zł włącznie, w terminie, komplet danych, bez wyłączeń
         RG->>Z: zatwierdzone regułą
         RG--)A: zgoda
-    else powyżej 100 zł albo po terminie
+    else powyżej 100 zł, po terminie albo towar wyłączony
         RG--)A: potrzebna decyzja człowieka
         A->>O: sprawa z cytatem
         alt decyzja obsługi
-            O--)A: przyjąć albo odmówić
+            O--)A: przyjąć albo odmówić (do 14 dni tylko przy wyłączeniu)
         else wyjątek po terminie
             O->>KO: prośba o wyjątek
             KO--)A: zgoda albo odmowa
@@ -87,6 +87,7 @@ sequenceDiagram
     break brak numeru w paczce
         M->>O: paczka do wyjaśnienia
     end
+    Note over A,F: wypłata najpóźniej 14 dni od zgłoszenia, oględziny jej nie przesuwają
     M->>M: zapis „przyjęte” i „sprawdzone” w systemie sklepu
     A->>API: GET status paczki
     API--)A: przyjęte, wynik oględzin

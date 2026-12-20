@@ -43,7 +43,7 @@
 <bpmn:exclusiveGateway id="g_src" name="🤖 Jest źródło?"><bpmn:incoming>f_25</bpmn:incoming><bpmn:outgoing>f_26</bpmn:outgoing><bpmn:outgoing>f_27</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="term" name="⚙️ Sprawdź termin (reguła w kodzie)"><bpmn:incoming>f_26</bpmn:incoming><bpmn:outgoing>f_28</bpmn:outgoing></bpmn:task>
 <bpmn:task id="case" name="🤖 Przygotuj sprawę z cytatem"><bpmn:incoming>f_28</bpmn:incoming><bpmn:outgoing>f_29</bpmn:outgoing></bpmn:task>
-<bpmn:exclusiveGateway id="g_auto" name="⚙️ Suma ≤ 100 zł i w terminie?"><bpmn:incoming>f_29</bpmn:incoming><bpmn:outgoing>f_30</bpmn:outgoing><bpmn:outgoing>f_31</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:exclusiveGateway id="g_auto" name="⚙️ Suma ≤ 100 zł, w terminie, bez wyłączeń?"><bpmn:incoming>f_29</bpmn:incoming><bpmn:outgoing>f_30</bpmn:outgoing><bpmn:outgoing>f_31</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="auto" name="⚙️ Zatwierdź regułą (zapis zdarzenia)"><bpmn:incoming>f_30</bpmn:incoming><bpmn:outgoing>f_32</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="m_instr"><bpmn:incoming>f_32</bpmn:incoming><bpmn:incoming>f_46</bpmn:incoming><bpmn:outgoing>f_33</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="instr" name="⚙️ Wyślij instrukcję z kartką zwrotu"><bpmn:incoming>f_33</bpmn:incoming><bpmn:outgoing>f_47</bpmn:outgoing></bpmn:task>
@@ -151,8 +151,12 @@
 <bpmn:sequenceFlow id="f_68" sourceRef="pay" targetRef="end_paid"/>
 <bpmn:dataStoreReference id="st_api" name="Zamówienia (testowe API, odczyt)"/>
 <bpmn:dataStoreReference id="st_kb" name="Baza wiedzy zwrotów"/>
+<bpmn:textAnnotation id="n_refuse"><bpmn:text>Do 14 dni od odbioru odmowa tylko przy wyłączeniu z regulaminu (§2).</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="n_refuse_as" sourceRef="decide" targetRef="n_refuse"/>
+<bpmn:textAnnotation id="n_pay"><bpmn:text>Sklep może czekać z wypłatą tylko do otrzymania towaru lub dowodu nadania, najdłuższy termin to 14 dni od zgłoszenia. Oględziny nie mogą go przesunąć.</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="n_pay_as" sourceRef="prepare" targetRef="n_pay"/>
 <bpmn:textAnnotation id="n_legend"><bpmn:text>Legenda: 🤖 model językowy, wynik może się różnić. ⚙️ reguła w kodzie, ten sam wynik za każdym razem. Ikona osoby: decyduje człowiek.</bpmn:text></bpmn:textAnnotation>
-<bpmn:textAnnotation id="n_agent"><bpmn:text>Agent tylko czyta dane. Do 100 zł włącznie (suma z zamówienia, w terminie) zgodę daje reguła w kodzie, powyżej i przy odmowie człowiek. Przelew zawsze robi człowiek.</bpmn:text></bpmn:textAnnotation>
+<bpmn:textAnnotation id="n_agent"><bpmn:text>Agent tylko czyta dane. Do 100 zł włącznie (suma z zamówienia, w terminie, bez wyłączeń) zgodę daje reguła w kodzie, powyżej i przy odmowie człowiek. Przelew zawsze robi człowiek.</bpmn:text></bpmn:textAnnotation>
 <bpmn:textAnnotation id="n_items"><bpmn:text>Także zwrot częściowy (założenie, nie z wywiadów)</bpmn:text></bpmn:textAnnotation>
 <bpmn:association id="n_items_as" sourceRef="items" targetRef="n_items"/>
 <bpmn:textAnnotation id="n_wh"><bpmn:text>Zapis w systemie zamiast arkusza: zmiana po stronie sklepu, w testach status z API.</bpmn:text></bpmn:textAnnotation>
@@ -203,7 +207,7 @@
 <bpmndi:BPMNShape id="g_src_di" bpmnElement="g_src" isMarkerVisible="true"><dc:Bounds x="1975" y="275" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1945" y="245" width="110" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="term_di" bpmnElement="term"><dc:Bounds x="2080" y="260" width="100" height="80"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="case_di" bpmnElement="case"><dc:Bounds x="2240" y="260" width="100" height="80"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="g_auto_di" bpmnElement="g_auto" isMarkerVisible="true"><dc:Bounds x="2415" y="275" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2385" y="234" width="115" height="42"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g_auto_di" bpmnElement="g_auto" isMarkerVisible="true"><dc:Bounds x="2415" y="275" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2378" y="230" width="130" height="42"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="auto_di" bpmnElement="auto"><dc:Bounds x="2710" y="260" width="100" height="80"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="m_instr_di" bpmnElement="m_instr" isMarkerVisible="true"><dc:Bounds x="2875" y="275" width="50" height="50"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="instr_di" bpmnElement="instr"><dc:Bounds x="2960" y="260" width="100" height="80"/></bpmndi:BPMNShape>
@@ -313,6 +317,10 @@
 <bpmndi:BPMNEdge id="a_st_api_di" bpmnElement="a_st_api"><di:waypoint x="905" y="210"/><di:waypoint x="875" y="260"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="st_kb_di" bpmnElement="st_kb"><dc:Bounds x="1845" y="160" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1900" y="171" width="95" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="a_st_kb_di" bpmnElement="a_st_kb"><di:waypoint x="1870" y="210"/><di:waypoint x="1870" y="260"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="n_refuse_di" bpmnElement="n_refuse"><dc:Bounds x="2150" y="710" width="260" height="42"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="n_refuse_as_di" bpmnElement="n_refuse_as"><di:waypoint x="2392" y="696"/><di:waypoint x="2340" y="710"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="n_pay_di" bpmnElement="n_pay"><dc:Bounds x="3640" y="150" width="320" height="62"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="n_pay_as_di" bpmnElement="n_pay_as"><di:waypoint x="3920" y="260"/><di:waypoint x="3870" y="212"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="n_legend_di" bpmnElement="n_legend"><dc:Bounds x="340" y="155" width="450" height="62"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="n_agent_di" bpmnElement="n_agent"><dc:Bounds x="3200" y="190" width="400" height="60"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="n_items_di" bpmnElement="n_items"><dc:Bounds x="1090" y="150" width="150" height="60"/></bpmndi:BPMNShape>
