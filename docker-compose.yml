@@ -17,6 +17,15 @@ services:
     volumes:
       - n8n_data:/home/node/.n8n
 
+  orders-api:
+    build: ./api
+    container_name: complaints-orders-api
+    restart: "no"
+    ports:
+      - "127.0.0.1:5681:8000"
+    environment:
+      - ORDERS_API_KEY=${ORDERS_API_KEY}
+
 volumes:
   n8n_data:
 
@@ -32,11 +41,19 @@ volumes:
 # │ COMMUNITY_PACKAGES: false (bez obcych    │
 # │                            węzłów z npm) │
 # │ volumes: n8n_data     (workflow, klucze) │
+# │                                          │
+# │ orders-api: build ./api (api/Dockerfile) │
+# │ restart: no  (bez autostartu z Dockerem) │
+# │ ports: 127.0.0.1:5681 ──► 8000 w środku  │
+# │ ORDERS_API_KEY z .env (poza gitem)       │
 # └──────────────────────────────────────────┘
 #        │
 #        ▼
-# przeglądarka: http://127.0.0.1:5680
+# przeglądarka: http://127.0.0.1:5680 (n8n)
+#               http://127.0.0.1:5681/docs (API)
 #        │
 #        ▼
 # kontener complaints-n8n ──► wolumen complaints-returns-agent_n8n_data
 #                              (przetrwa usunięcie kontenera)
+# kontener complaints-orders-api ──► orders.json w obrazie
+# n8n woła API w sieci Dockera: http://orders-api:8000
