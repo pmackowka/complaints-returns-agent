@@ -53,7 +53,7 @@ api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 def require_api_key(key: str | None = Depends(api_key_header)) -> None:
     expected = os.environ.get("ORDERS_API_KEY", "")
-    if not key or not expected or not secrets.compare_digest(key.encode(), expected.encode()):
+    if not key or not secrets.compare_digest(key.encode(), expected.encode()):
         raise HTTPException(status_code=401, detail="Brak lub błędny klucz API")
 
 
