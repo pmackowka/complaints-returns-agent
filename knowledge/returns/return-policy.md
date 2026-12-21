@@ -35,7 +35,7 @@ W ciągu pierwszych 14 dni sklep odmawia zwrotu tylko z tych powodów.
 ## §6. Kwota i termin wypłaty
 
 1. Sklep zwraca cenę faktycznie zapłaconą, po rabatach.
-2. Przy zwrocie całego zamówienia zwraca też koszt najtańszej dostawy z oferty sklepu.
+2. Przy zwrocie całego zamówienia sklep zwraca zapłacony przez klienta koszt dostawy, nie więcej niż koszt najtańszej dostawy z oferty sklepu. Przy darmowej dostawie zwrot za dostawę wynosi 0 zł.
 3. Sklep zwraca pieniądze nie później niż 14 dni od otrzymania zgłoszenia.
 4. Sklep może wstrzymać wypłatę do otrzymania towaru albo dowodu jego nadania, zależnie od tego, co nastąpi wcześniej.
 5. Przelew wykonuje dział finansów.
