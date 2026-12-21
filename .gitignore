@@ -15,3 +15,7 @@
 # Pliki handoffu dla kolejnej sesji
 HANDOFF.md
 WZORZEC-OUTPUTU.md
+
+# Pamięć podręczna Pythona i pytesta
+__pycache__/
+.pytest_cache/
