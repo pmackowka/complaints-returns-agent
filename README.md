@@ -8,8 +8,8 @@ Buduję w n8n agenta do obsługi zwrotów e-commerce po polsku. Działają już 
 
 | Wersja | Zakres | Stan |
 |---|---|---|
-| 1 | zwroty e-commerce: diagramy procesu, baza wiedzy, testowe API, agent, ewaluacja, obserwowalność | w trakcie |
-| 2 | reklamacje bankowe, router zgłoszeń, izolacja gałęzi, regresja zwrotów | nie rozpoczęta |
+| 1 | zwroty e-commerce: diagramy procesu, baza wiedzy, testowe API, agent, klasyfikacja zgłoszeń „zwrot / inne”, ewaluacja, obserwowalność | w trakcie |
+| 2 | reklamacje bankowe, router między zwrotami a reklamacjami, izolacja gałęzi, regresja zwrotów | nie rozpoczęta |
 
 Poza zakresem: publikacja produkcyjna, prawdziwe dane osobowe i operacje finansowe, własny frontend, fine-tuning, LangChain, Kubernetes.
 
@@ -94,7 +94,7 @@ Testy API (26 przypadków): `cd api && pip install fastapi httpx pytest && pytes
 - Diagramy nie modelują wypłaty na podstawie dowodu nadania (§6 ust. 4 [regulaminu](knowledge/returns/return-policy.md)). Proces czeka na paczkę i oględziny. W wersji 1 agent nie pilnuje 14-dniowego terminu wypłaty od zgłoszenia.
 - Testowe API zna tylko klucz. W produkcji agent musiałby najpierw potwierdzić klienta (numer zamówienia i e-mail), a sprawdzałby to kod lub API, nie model.
 - Agent działa tylko w n8n. Copilot Studio było rozważane i odpadło (brak dostępu do platformy).
-- Reklamacje bankowe i router zgłoszeń powstaną w wersji 2.
+- W wersji 1 agent tylko odróżnia zwrot od zgłoszeń innych (te trafiają do człowieka). Reklamacje bankowe i router między dwiema gałęziami powstaną w wersji 2.
 
 ## Testy, wyniki i koszt zgłoszenia
 
