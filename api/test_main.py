@@ -1,11 +1,15 @@
+import json
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
-from main import DATA, Order, app
+from main import Order, app
 
 KEY = "test-key"
 HEADERS = {"X-API-Key": KEY}
-ORDER_IDS = [order["order_id"] for order in DATA["orders"]]
+EXPECTED_ORDERS = json.loads((Path(__file__).parent / "data" / "orders.json").read_text(encoding="utf-8"))["orders"]
+ORDER_IDS = [order["order_id"] for order in EXPECTED_ORDERS]
 
 
 @pytest.fixture(autouse=True)
@@ -18,11 +22,21 @@ def client():
     return TestClient(app)
 
 
-@pytest.mark.parametrize("order_id", ORDER_IDS)
-def test_every_order_returns_200_with_only_model_fields(client, order_id):
-    response = client.get(f"/orders/{order_id}", headers=HEADERS)
+def test_order_ids_are_unique():
+    assert len(ORDER_IDS) == len(set(ORDER_IDS))
+
+
+@pytest.mark.parametrize("order", EXPECTED_ORDERS, ids=ORDER_IDS)
+def test_order_matches_source_record(client, order):
+    response = client.get(f"/orders/{order['order_id']}", headers=HEADERS)
     assert response.status_code == 200
-    assert set(response.json()) == set(Order.model_fields)
+    body = response.json()
+    assert set(body) == set(Order.model_fields)
+    assert body["order_id"] == order["order_id"]
+    assert body["items"] == [
+        {"list_price_gr": None, "exclusion": None, **item} for item in order["items"]
+    ]
+    assert body["returns"] == order["returns"]
 
 
 def test_order_1005_has_paid_and_cheapest_delivery(client):
@@ -91,10 +105,11 @@ def test_only_get_is_allowed(client):
 # ┌──────────────────────────────────────────┐
 # │ asercje                                  │
 # │ 14 zamówień: 200, pola = model Order     │
+# │ unikalne numery, pozycje, ceny i zwroty  │
 # │ ZAM-1005: dostawa 1499 i najtańsza 1299  │
 # │ zły klucz: 401, ZAM-9999: 404,           │
 # │ ZAM-5000: 500, POST: 405                 │
 # └──────────────────────────────────────────┘
 #        │
 #        ▼
-# 25 passed (14 zamówień + 11 pozostałych przypadków)
+# 26 passed (14 zamówień + 12 pozostałych przypadków)
