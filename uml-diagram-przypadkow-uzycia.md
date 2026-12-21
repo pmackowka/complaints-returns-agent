@@ -24,6 +24,7 @@ systemBoundary zwroty["System obsługi zwrotów"]
   Przelew("Wykonać przelew zwrotu")
 end
 Klient --> Zglosic
+Klient --> Potwierdzic
 Zglosic ..> : include Potwierdzic
 Zglosic ..> : include Sprawdzic
 Zatwierdzic ..> : extend Zglosic
