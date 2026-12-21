@@ -43,31 +43,48 @@ sequenceDiagram
         API--)A: api zamówień → agent zwrotów: 404 albo 500
         A->>O: agent zwrotów → obsługa zwrotów: zgłoszenie z kontekstem
     end
-    API--)A: api zamówień → agent zwrotów: pozycje, ceny, data dostawy
-    A->>L: agent zwrotów → claude haiku: wiadomość klienta, pozycje zamówienia
-    L--)A: claude haiku → agent zwrotów: które produkty wracają
-    A--)K: agent zwrotów → klient: lista produktów do potwierdzenia
-    K->>A: klient → agent zwrotów: tak albo nie
-    break klient zaprzecza
-        A->>O: agent zwrotów → obsługa zwrotów: zgłoszenie z kontekstem
+    API--)A: api zamówień → agent zwrotów: pozycje, rodzaje produktów, ceny, data dostawy
+    loop do potwierdzenia listy produktów przez klienta
+        A->>L: agent zwrotów → claude haiku: wiadomości klienta i pozycje zamówienia
+        L--)A: claude haiku → agent zwrotów: które produkty wracają
+        A--)K: agent zwrotów → klient: lista produktów do potwierdzenia
+        opt od 15. do 30. dnia od dostawy
+            A--)K: agent zwrotów → klient: czy towar jest nieużywany i ma metki?
+        end
+        opt produkt higieniczny w zapieczętowanym opakowaniu (sealed_hygiene)
+            A--)K: agent zwrotów → klient: czy opakowanie pozostało zamknięte po dostawie?
+        end
+        break brak odpowiedzi przez 7 dni (propozycja)
+            A->>Z: agent zwrotów → rejestr zdarzeń: Zamknięte: brak potwierdzenia
+        end
+        alt klient potwierdza listę
+            K->>A: klient → agent zwrotów: potwierdzenie listy i wymagane deklaracje
+        else klient odrzuca listę lub odpowiada bez potwierdzenia
+            K->>A: klient → agent zwrotów: odpowiedź bez potwierdzenia listy
+            Note over A,L: Agent ponownie rozpoznaje produkty i pyta o potwierdzenie
+        end
     end
 
     Note over K,F: Etap 3: reguły i decyzja
 
-    A->>RG: agent zwrotów → reguły zwrotu: potwierdzone produkty
-    RG->>API: reguły zwrotu → api zamówień: GET ceny i data dostawy
-    API--)RG: api zamówień → reguły zwrotu: ceny, data dostawy
-    RG--)A: reguły zwrotu → agent zwrotów: suma zwrotów z zamówienia
+    A->>RG: agent zwrotów → reguły zwrotu: potwierdzone produkty i deklaracje klienta
+    RG->>API: reguły zwrotu → api zamówień: GET zamówienie ZAM-1002
+    API--)RG: api zamówień → reguły zwrotu: ceny po rabatach, rodzaje produktów, data dostawy, zwroty z pola returns
+    RG->>Z: reguły zwrotu → rejestr zdarzeń: odczytaj wcześniejsze zgody dla tego zamówienia
+    Z--)RG: rejestr zdarzeń → reguły zwrotu: produkty z wcześniej zatwierdzonych zgłoszeń
+    Note over RG: Z rejestru dolicz tylko zgłoszenia bez przyjętej paczki, których jeszcze nie ma w returns
+    RG--)A: reguły zwrotu → agent zwrotów: suma wartości produktów z bieżącego zgłoszenia, returns i wcześniejszych zgód spoza API, bez dostawy
     A->>B: agent zwrotów → baza wiedzy: pytanie o regułę zwrotu
     B--)A: baza wiedzy → agent zwrotów: fragment regulaminu z cytatem
     break brak źródła
         A->>O: agent zwrotów → obsługa zwrotów: zgłoszenie z kontekstem
     end
-    A->>RG: agent zwrotów → reguły zwrotu: sprawdź termin i próg 100 zł
-    alt do 100 zł włącznie, w terminie, komplet danych, bez wyłączeń
+    A->>RG: agent zwrotów → reguły zwrotu: sprawdź termin, deklaracje, wyłączenia i próg 100 zł
+    Note over RG: sealed_hygiene wyklucza zwrot dopiero po otwarciu opakowania po dostawie, custom_made zawsze
+    alt do 100 zł włącznie, w terminie, komplet danych, wymagane warunki potwierdzone, bez wyłączeń
         RG->>Z: reguły zwrotu → rejestr zdarzeń: zatwierdzone regułą
         RG--)A: reguły zwrotu → agent zwrotów: zgoda
-    else powyżej 100 zł, po terminie albo towar wyłączony
+    else powyżej 100 zł, po terminie, towar wyłączony lub brak potwierdzenia wymaganych warunków
         RG--)A: reguły zwrotu → agent zwrotów: potrzebna decyzja człowieka
         A->>O: agent zwrotów → obsługa zwrotów: sprawa z cytatem
         alt decyzja obsługi
@@ -89,7 +106,7 @@ sequenceDiagram
         M->>O: magazyn → obsługa zwrotów: paczka do wyjaśnienia
     end
     Note over A,F: wypłata najpóźniej 14 dni od zgłoszenia, oględziny jej nie przesuwają
-    M->>M: magazyn: zapis „przyjęte” i „sprawdzone” w systemie sklepu
+    M->>M: magazyn → magazyn: zapis „przyjęte”, weryfikacja deklaracji podczas oględzin i zapis wyniku „sprawdzone”
     A->>API: agent zwrotów → api zamówień: GET status paczki
     API--)A: api zamówień → agent zwrotów: przyjęte, wynik oględzin
     alt wszystko zgodne

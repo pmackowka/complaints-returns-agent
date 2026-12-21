@@ -156,9 +156,11 @@
 <bpmn:textAnnotation id="n_pay"><bpmn:text>Sklep może czekać z wypłatą tylko do otrzymania towaru lub dowodu nadania, najdłuższy termin to 14 dni od zgłoszenia. Oględziny nie mogą go przesunąć.</bpmn:text></bpmn:textAnnotation>
 <bpmn:association id="n_pay_as" sourceRef="prepare" targetRef="n_pay"/>
 <bpmn:textAnnotation id="n_legend"><bpmn:text>Legenda: 🤖 model językowy, wynik może się różnić. ⚙️ reguła w kodzie, ten sam wynik za każdym razem. Ikona osoby: decyduje człowiek.</bpmn:text></bpmn:textAnnotation>
-<bpmn:textAnnotation id="n_agent"><bpmn:text>Agent tylko czyta dane. Do 100 zł włącznie (suma z zamówienia, w terminie, bez wyłączeń) zgodę daje reguła w kodzie, powyżej i przy odmowie człowiek. Przelew zawsze robi człowiek.</bpmn:text></bpmn:textAnnotation>
+<bpmn:textAnnotation id="n_agent"><bpmn:text>Agent tylko czyta dane. Do 100 zł włącznie (suma z zamówienia i z wcześniej zatwierdzonych zgłoszeń, w terminie, bez wyłączeń) zgodę daje reguła w kodzie, powyżej i przy odmowie człowiek. Przelew zawsze robi człowiek.</bpmn:text></bpmn:textAnnotation>
 <bpmn:textAnnotation id="n_items"><bpmn:text>Także zwrot częściowy (założenie, nie z wywiadów)</bpmn:text></bpmn:textAnnotation>
 <bpmn:association id="n_items_as" sourceRef="items" targetRef="n_items"/>
+<bpmn:textAnnotation id="n_state"><bpmn:text>Agent prosi tu też o deklarację: w dniach 15–30 towar nieużywany, z metkami; opakowanie higieniczne nieotwarte. Stan sprawdza magazyn.</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="n_state_as" sourceRef="confirm" targetRef="n_state"/>
 <bpmn:textAnnotation id="n_wh"><bpmn:text>Zapis w systemie zamiast arkusza: zmiana po stronie sklepu, w testach status z API.</bpmn:text></bpmn:textAnnotation>
 <bpmn:association id="n_wh_as" sourceRef="reg" targetRef="n_wh"/>
 <bpmn:textAnnotation id="n_sla"><bpmn:text>Termin do ustalenia</bpmn:text></bpmn:textAnnotation>
@@ -322,9 +324,11 @@
 <bpmndi:BPMNShape id="n_pay_di" bpmnElement="n_pay"><dc:Bounds x="3640" y="150" width="320" height="62"/></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="n_pay_as_di" bpmnElement="n_pay_as"><di:waypoint x="3920" y="260"/><di:waypoint x="3870" y="212"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="n_legend_di" bpmnElement="n_legend"><dc:Bounds x="340" y="155" width="450" height="62"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="n_agent_di" bpmnElement="n_agent"><dc:Bounds x="3200" y="190" width="400" height="60"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="n_agent_di" bpmnElement="n_agent"><dc:Bounds x="3200" y="185" width="400" height="80"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="n_items_di" bpmnElement="n_items"><dc:Bounds x="1090" y="150" width="150" height="60"/></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="n_items_as_di" bpmnElement="n_items_as"><di:waypoint x="1210" y="260"/><di:waypoint x="1180" y="210"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="n_state_di" bpmnElement="n_state"><dc:Bounds x="1352" y="145" width="180" height="100"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="n_state_as_di" bpmnElement="n_state_as"><di:waypoint x="1380" y="260"/><di:waypoint x="1380" y="245"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="n_wh_di" bpmnElement="n_wh"><dc:Bounds x="3290" y="1145" width="300" height="44"/></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="n_wh_as_di" bpmnElement="n_wh_as"><di:waypoint x="3370" y="1200"/><di:waypoint x="3380" y="1189"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="n_sla_di" bpmnElement="n_sla"><dc:Bounds x="3520" y="770" width="140" height="30"/></bpmndi:BPMNShape>

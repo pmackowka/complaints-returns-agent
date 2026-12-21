@@ -17,14 +17,17 @@ stateDiagram-v2
     state "Wypłacone" as Wyplacone
     state "Odrzucone" as Odrzucone
     state "Odmowa wypłaty" as OdmowaWyplaty
-    state "Zamknięte bez odpowiedzi" as Zamkniete
+    state "Zamknięte: brak odpowiedzi" as BrakOdpowiedzi
+    state "Zamknięte: brak potwierdzenia" as BrakPotwierdzenia
 
     [*] --> Zgloszone: klient zgłasza zwrot
     Zgloszone --> CzekaNaObsluge: router: inne lub niejasne
     Zgloszone --> CzekaNaKlienta: router: zwrot / prośba o numer i potwierdzenie produktów
     CzekaNaKlienta --> Sprawdzane: klient potwierdził produkty
-    CzekaNaKlienta --> CzekaNaObsluge: klient zaprzecza albo API 404 lub 500
-    CzekaNaKlienta --> Zamkniete: brak odpowiedzi 7 dni (propozycja)
+    CzekaNaKlienta --> CzekaNaKlienta: odpowiedź bez potwierdzenia listy / ponowne rozpoznanie produktów i pytanie o potwierdzenie
+    CzekaNaKlienta --> CzekaNaObsluge: API 404 lub 500
+    CzekaNaKlienta --> BrakOdpowiedzi: brak odpowiedzi na pytanie o numer przez 7 dni (propozycja)
+    CzekaNaKlienta --> BrakPotwierdzenia: brak odpowiedzi na listę produktów przez 7 dni (propozycja)
     Sprawdzane --> ZatwierdzoneRegula: do 100 zł, w terminie, komplet danych, bez wyłączeń
     Sprawdzane --> CzekaNaObsluge: powyżej 100 zł, po terminie, wyłączenie albo brak źródła
     CzekaNaObsluge --> ZatwierdzoneCzlowiek: obsługa przyjmuje zwrot
@@ -45,7 +48,8 @@ stateDiagram-v2
     Wyplacone --> [*]
     Odrzucone --> [*]
     OdmowaWyplaty --> [*]
-    Zamkniete --> [*]
+    BrakOdpowiedzi --> [*]
+    BrakPotwierdzenia --> [*]
 
     note right of CzekaNaWyplate
         wypłata najpóźniej 14 dni od zgłoszenia
