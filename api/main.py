@@ -7,7 +7,7 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 DATA = json.loads((Path(__file__).parent / "data" / "orders.json").read_text(encoding="utf-8"))
 ORDERS = {order["order_id"]: order for order in DATA["orders"]}
@@ -16,16 +16,32 @@ ORDERS = {order["order_id"]: order for order in DATA["orders"]}
 class Item(BaseModel):
     item_id: str
     name: str
-    paid_price_gr: int
-    list_price_gr: int | None = None
-    exclusion: Literal["sealed_hygiene", "custom_made"] | None = None
+    paid_price_gr: int = Field(description="Cena produktu zapłacona po rabatach, w groszach.")
+    list_price_gr: int | None = Field(default=None, description="Cena produktu przed rabatami, w groszach.")
+    exclusion: Literal["sealed_hygiene", "custom_made"] | None = Field(
+        default=None,
+        description=(
+            "Rodzaj produktu. sealed_hygiene wyklucza zwrot dopiero po otwarciu opakowania "
+            "higienicznego po dostawie. custom_made zawsze wyklucza zwrot."
+        ),
+    )
 
 
 class OrderReturn(BaseModel):
     return_id: str
     item_ids: list[str]
-    status: Literal["received", "inspected_ok", "inspected_issue"]
-    amount_gr: int
+    status: Literal["received", "inspected_ok", "inspected_issue"] = Field(
+        description=(
+            "received oznacza przyjęcie paczki przed oględzinami, inspected_ok oznacza zgodność "
+            "po oględzinach, a inspected_issue oznacza stwierdzoną niezgodność."
+        )
+    )
+    amount_gr: int = Field(
+        description=(
+            "Kwota wypłaty w groszach. Zawiera należny zwrot kosztu dostawy. "
+            "Nie jest wartością produktów liczoną do progu 100 zł."
+        )
+    )
 
 
 class Order(BaseModel):
@@ -33,8 +49,8 @@ class Order(BaseModel):
     email: str
     status: Literal["delivered", "shipped"]
     delivered_at: date | None
-    delivery_paid_gr: int
-    cheapest_delivery_gr: int
+    delivery_paid_gr: int = Field(description="Koszt dostawy zapłacony przez klienta, w groszach.")
+    cheapest_delivery_gr: int = Field(description="Koszt najtańszej dostawy w ofercie sklepu, w groszach.")
     items: list[Item]
     returns: list[OrderReturn]
 
